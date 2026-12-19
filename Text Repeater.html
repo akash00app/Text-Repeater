@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Repeater</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #10152b, #202b50, #111827);
+  font-family: Georgia, serif;
+  color: white;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #1e293b;
+  border: 2px solid #4757a8;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px #0008;
+}
+
+h1 {
+  text-align: center;
+  color: #60a5fa;
+  font-size: 35px;
+  text-shadow: 2px 3px 8px blue;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #60a5fa, transparent);
+  margin: 20px 0;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #93c5fd;
+  font-size: 17px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #475569;
+  border-radius: 12px;
+  background: #0f172a;
+  color: white;
+  font-size: 17px;
+  font-family: Georgia;
+  outline: none;
+}
+
+input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px #3b82f6;
+}
+
+input[type="number"] {
+  height: 52px;
+}
+
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-family: Georgia;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.run {
+  width: 100%;
+  margin-top: 22px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.run:hover {
+  box-shadow: 0 0 15px #6366f1;
+}
+
+.result-box {
+  margin-top: 25px;
+  padding: 18px;
+  background: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 13px;
+}
+
+.result-title {
+  color: #60a5fa;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+#result {
+  min-height: 60px;
+  max-height: 350px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #e2e8f0;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.copy {
+  flex: 1;
+  background: #16a34a;
+  color: white;
+}
+
+.clear {
+  flex: 1;
+  background: #dc2626;
+  color: white;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+#message {
+  text-align: center;
+  color: #4ade80;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    margin: 15px auto;
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  button {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Text Repeater</h1>
+  <p class="subtitle">Repeat Your Text Easily ✨</p>
+
+  <hr>
+
+  <label>Enter Your Text</label>
+  <input type="text" id="text"
+  placeholder="Enter Your Name">
+
+  <label>Enter Repetition Number</label>
+  <input type="number" id="number"
+  placeholder="Enter No. Of Time"
+  min="1" max="10000">
+
+  <button class="run" onclick="run()">
+    RUN ➜
+  </button>
+
+  <div class="result-box">
+
+    <div class="result-title">
+      Your Result 👇
+    </div>
+
+    <div id="result">
+      Your repeated text will appear here...
+    </div>
+
+    <div class="actions">
+
+      <button class="copy" onclick="copyText()">
+        📋 Copy Text
+      </button>
+
+      <button class="clear" onclick="clearAll()">
+        🗑 Clear All
+      </button>
+
+    </div>
+
+    <div id="message"></div>
+
+  </div>
+
+  <footer>
+    Made with ❤️ by Akash
+  </footer>
+
+</div>
+
+<script>
+
+function run() {
+
+  let name = document.getElementById("text").value;
+  let num = Number(document.getElementById("number").value);
+
+  let output = "";
+
+  if(name.trim() === "" || num < 1 || !Number.isInteger(num) || num > 10000) {
+    document.getElementById("message").innerHTML =
+    "⚠️ Please enter valid text and number!";
+    return;
+  }
+
+  for(let i = 1; i <= num; i++) {
+    output += name + "\n";
+  }
+
+  document.getElementById("result").innerText = output.trimEnd();
+
+  document.getElementById("message").innerHTML =
+  "✅ Text generated successfully!";
+
+}
+
+function copyText() {
+
+  let text = document.getElementById("result").innerText;
+
+  if(text === "Your repeated text will appear here..." || text === "") {
+    document.getElementById("message").innerHTML =
+    "⚠️ First generate your text!";
+    return;
+  }
+
+  if(navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function() {
+      document.getElementById("message").innerHTML =
+      "✅ Text copied successfully!";
+    }).catch(function() {
+      fallbackCopy(text);
+    });
+  } else {
+    fallbackCopy(text);
+  }
+
+}
+
+function fallbackCopy(text) {
+
+  let temp = document.createElement("textarea");
+  temp.value = text;
+  document.body.appendChild(temp);
+  temp.select();
+
+  try {
+    document.execCommand("copy");
+    document.getElementById("message").innerHTML =
+    "✅ Text copied successfully!";
+  } catch(error) {
+    document.getElementById("message").innerHTML =
+    "Copy failed. Please select and copy manually.";
+  }
+
+  temp.remove();
+}
+
+function clearAll() {
+
+  document.getElementById("text").value = "";
+  document.getElementById("number").value = "";
+
+  document.getElementById("result").innerText =
+  "Your repeated text will appear here...";
+
+  document.getElementById("message").innerHTML =
+  "🗑 All cleared!";
+
+}
+
+</script>
+
+</body>
+</html>
